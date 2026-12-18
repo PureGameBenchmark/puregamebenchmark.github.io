@@ -3919,6 +3919,9 @@ void main() {
             <p class="hero-sub">
               Evaluates 12 puzzle games with randomly generated levels, hidden game names, a 10-minute fail limit, and time-weighted scoring.
             </p>
+            <p class="hero-note">
+              Note: Astra and Fable APIs are not included due to budget constraints; Sol is evaluated only via its coding agent plan (Codex).
+            </p>
           </div>
           <div class="hero-actions">
             <a class="btn-ghost" href="https://github.com/PureGameBenchmark/PureGameBenchmark" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
