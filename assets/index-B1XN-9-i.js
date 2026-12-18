@@ -3917,7 +3917,7 @@ void main() {
           <div>
             <h1>Benchmark Leaderboard</h1>
             <p class="hero-sub">
-              Pure reasoning &amp; efficiency evaluation across ${i.games.length} registered game(s) · Exported ${gt(i.generated_at)}
+              Evaluates 12 puzzle games with randomly generated levels, hidden game names, a 10-minute fail limit, and time-weighted scoring.
             </p>
           </div>
           <div class="hero-actions">
