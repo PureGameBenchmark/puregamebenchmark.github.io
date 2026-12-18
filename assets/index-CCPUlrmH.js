@@ -3829,37 +3829,36 @@ void main() {
         <div class="empty-title">No matching runs in this cohort</div>
         <p class="empty-sub">Run <code>pgb run --suite official</code> and <code>pgb leaderboard build</code>, or switch suite/filter controls above.</p>
       </div>
-    `;return}const i=e.length||1,s=t.map(r=>{var d;const a=Object.values(r.games??{}).some(f=>!f.is_complete),l=n.includeIncomplete&&a?'<span class="pill badge-warn">Partial</span>':"",c=r.llm_type??((d=Object.values(r.games??{})[0])==null?void 0:d.llm_type),h=Math.max(0,Math.min(100,r.pass_rate*100)),u=r.truncated_levels>0?`<span class="pill badge-warn" title="Levels hitting 512K context truncation">${r.truncated_levels} trunc</span>`:'<span class="muted">0</span>';return`
+    `;return}const i=t.map(s=>{var u;const r=Object.values(s.games??{}).some(d=>!d.is_complete),a=n.includeIncomplete&&r?'<span class="pill badge-warn">Partial</span>':"",l=s.llm_type??((u=Object.values(s.games??{})[0])==null?void 0:u.llm_type),c=Math.max(0,Math.min(100,s.pass_rate*100)),h=s.truncated_levels>0?`<span class="pill badge-warn" title="Levels hitting 512K context truncation">${s.truncated_levels} trunc</span>`:'<span class="muted">0</span>';return`
         <tr>
-          <td class="col-rank">${yl(r.rank)}</td>
-          <td class="col-agent">${ei(r.agent,c)}</td>
+          <td class="col-rank">${yl(s.rank)}</td>
+          <td class="col-agent">${ei(s.agent,l)}</td>
           <td class="col-model">
             <div class="model-cell">
-              <span class="model-name">${gt(r.model)}</span>
-              ${cr(r.thinking)}
-              ${l}
+              <span class="model-name">${gt(s.model)}</span>
+              ${cr(s.thinking)}
+              ${a}
             </div>
           </td>
-          <td class="num">${r.games_completed}<span class="muted">/${i}</span></td>
           <td class="num">
             <div class="rate-wrap">
-              <span>${r.passed_count}/${r.total_count} <strong>(${xl(r.pass_rate)})</strong></span>
-              <div class="mini-bar"><span style="width:${h.toFixed(1)}%"></span></div>
+              <span>${s.passed_count}/${s.total_count} <strong>(${xl(s.pass_rate)})</strong></span>
+              <div class="mini-bar"><span style="width:${c.toFixed(1)}%"></span></div>
             </div>
           </td>
           <td class="num score-cell">
-            <strong>${r.weighted_score.toFixed(2)}</strong>
-            <span class="muted">/ ${r.max_weighted_score.toFixed(2)}</span>
+            <strong>${s.weighted_score.toFixed(2)}</strong>
+            <span class="muted">/ ${s.max_weighted_score.toFixed(2)}</span>
           </td>
           <td class="num">
-            <div><strong>${Ve(r.total_tokens)}</strong></div>
+            <div><strong>${Ve(s.total_tokens)}</strong></div>
             <div class="sub-metric" title="Input (incl. cache) / Cache Read / Output">
-              in ${Ve(r.total_input_tokens)} · cr ${Ve(r.cache_read_tokens)} · out ${Ve(r.total_output_tokens)}
+              in ${Ve(s.total_input_tokens)} · cr ${Ve(s.cache_read_tokens)} · out ${Ve(s.total_output_tokens)}
             </div>
           </td>
-          <td class="num">${Qe(r.total_duration_ms)}</td>
-          <td class="num">${r.total_steps.toLocaleString("en-US")}</td>
-          <td class="num">${u}</td>
+          <td class="num">${Qe(s.total_duration_ms)}</td>
+          <td class="num">${s.total_steps.toLocaleString("en-US")}</td>
+          <td class="num">${h}</td>
         </tr>
       `}).join("");o.innerHTML=`
     <div class="table-scroll">
@@ -3869,7 +3868,6 @@ void main() {
             <th>Rank</th>
             <th>Agent</th>
             <th>Model</th>
-            <th class="num">Games</th>
             <th class="num">Pass Rate</th>
             <th class="num">Score</th>
             <th class="num">Tokens (incl. cache)</th>
@@ -3878,7 +3876,7 @@ void main() {
             <th class="num">Trunc</th>
           </tr>
         </thead>
-        <tbody>${s}</tbody>
+        <tbody>${i}</tbody>
       </table>
     </div>
   `}function Rv(o){var t;return o.llm_type??((t=Object.values(o.games??{})[0])==null?void 0:t.llm_type)}function Cv(o){const t=Math.max(0,Math.min(1,o));return t>=.85?"rgba(16, 185, 129, 0.38)":t>=.55?"rgba(234, 179, 8, 0.30)":t>0?"rgba(249, 115, 22, 0.28)":"rgba(239, 68, 68, 0.22)"}function Pv(o,t,e){if(t.length===0||e.length===0){o.innerHTML="";return}const n=e.map(s=>`<th title="${gt(s.name)} (${gt(s.category)}, phase ${s.phase})">${gt(s.id)}</th>`).join(""),i=t.map(s=>{const r=Rv(s),a=ln(r,s.agent),l=e.map(c=>{var f;const h=(f=s.games)==null?void 0:f[c.id];if(!h)return'<td class="hm-cell hm-empty">—</td>';const u=h.total_count>0?h.passed_count/h.total_count:0;return`<td class="hm-cell" style="background:${Cv(u)}">
