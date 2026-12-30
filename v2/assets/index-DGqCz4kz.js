@@ -3834,7 +3834,7 @@ void main() {
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <div class="version-switch" role="group" aria-label="Benchmark Version">
-          <a class="version-pill version-pill-v1" data-route="version-v1" href="../v1/#/">V1</a>
+          <a class="version-pill version-pill-v1" data-route="version-v1" href="../#/">V1</a>
           <a class="version-pill version-pill-v2 active" href="#/" aria-current="page">V2</a>
         </div>
         <a class="nav-link" data-route="leaderboard" href="#/">Leaderboard</a>
